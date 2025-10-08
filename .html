@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Background Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none; /* Hidden by default */
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    /* Popup Container */
+    .popup {
+      background: #fff;
+      display: flex;
+      width: 700px;
+      max-width: 90%;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0px 5px 25px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    /* Left Image */
+    .popup img {
+      width: 50%;
+      object-fit: cover;
+    }
+
+    /* Right Content */
+    .popup-content {
+      padding: 30px;
+      width: 50%;
+      background: #2d2b2b;
+      color: #fff;
+    }
+
+    .popup-content h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .popup-content p {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #ccc;
+    }
+
+    .popup-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .popup-content button {
+      background: #d4a23f;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .popup-content button:hover {
+      background: #b98a34;
+    }
+
+    /* Close Button */
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Trigger Button -->
+  <button onclick="openPopup()">Open Popup</button>
+
+  <!-- Overlay -->
+  <div class="overlay" id="popupOverlay">
+    <div class="popup">
+      <img src="https://picsum.photos/350/400" alt="Popup Image">
+      <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <h2>Not Sure Where to Start?</h2>
+        <p>Let us curate 3 options just for you — Free!</p>
+        <input type="email" placeholder="Email">
+        <input type="text" placeholder="Persona (e.g. decorator, gift, etc)">
+        <button>Get Suggestions →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openPopup() {
+      document.getElementById("popupOverlay").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popupOverlay").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
